@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Reference implementation and evaluation harness for the BD-FEP construction"
-license = "MIT"
+license-file = "LICENSE"
 publish = false
 
 [features]

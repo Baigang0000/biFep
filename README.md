@@ -58,4 +58,5 @@ refuses to mix runs built from different source trees. See
 
 ## License
 
-MIT (see `LICENSE`).
+Baigang Chen’s contributions to Bi-FEP are licensed under [MITNC-1.0](LICENSE).
+Third-party materials retain their own terms.
