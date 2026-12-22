@@ -1,0 +1,15 @@
+/target/
+/target_*/
+/.agent-target-*/
+/results/runs/
+/results/tmp/
+*.etl
+*.pcap
+*.pcapng
+*.log
+
+# Kept out of the public artifact: anonymous-submission paper sources and
+# comparative-study outputs that embed host-specific absolute paths.
+/BD_FEP_paper/
+/bidirectional_FEP_paper_ndss/
+/comparative-study/

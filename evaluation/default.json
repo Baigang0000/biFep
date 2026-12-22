@@ -1,0 +1,28 @@
+{
+  "protocol": {
+    "l_in": 4,
+    "l_tag": 1,
+    "l_max": 1024,
+    "b_rec": 4096,
+    "c_enc": 36,
+    "c_aead": 16,
+    "data_tag": 1,
+    "dummy_tag": 2,
+    "fin_tag": 3,
+    "session_record_limit": 4294967296,
+    "max_wrapper_buffer": 1048576,
+    "max_receive_ciphertext_per_call": 8388608,
+    "max_sender_plaintext_buffer": 8388608,
+    "max_incomplete_epochs": 64
+  },
+  "schedule": {
+    "gamma_a": { "kind": "constant", "bytes": 1200 },
+    "gamma_b": { "kind": "constant", "bytes": 1000 },
+    "close_epochs": [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64]
+  },
+  "deterministic_seed": 4775018768428433409,
+  "max_epochs": 64,
+  "tcp_receive_timeout_ms": 1000,
+  "timed_epoch_duration_ms": 20,
+  "timed_clock_skew_tolerance_ms": 2
+}

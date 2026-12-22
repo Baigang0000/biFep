@@ -1,0 +1,56 @@
+[package]
+name = "bd-fep"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Reference implementation and evaluation harness for the BD-FEP construction"
+license = "MIT"
+publish = false
+
+[features]
+default = []
+test-instrumentation = []
+
+[lib]
+name = "bd_fep"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bd-fep"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "=1.0.104"
+aes-gcm = { version = "=0.11.0", features = ["alloc", "zeroize"] }
+clap = { version = "=4.6.4", features = ["derive"] }
+csv = "=1.4.0"
+etherparse = "=0.21.0"
+hex = "=0.4.3"
+pcap-parser = "=0.17.0"
+plotters = { version = "=0.3.7", default-features = false, features = ["bitmap_backend", "bitmap_encoder", "svg_backend", "line_series", "point_series", "full_palette"] }
+rand = "=0.10.2"
+rand_chacha = "=0.10.0"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+sha2 = "=0.10.9"
+sysinfo = { version = "=0.38.3", default-features = false, features = ["system"] }
+thiserror = "=2.0.19"
+tokio = { version = "=1.53.1", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "sync"] }
+
+[dev-dependencies]
+criterion = "=0.8.2"
+proptest = "=1.11.0"
+
+[[bench]]
+name = "protocol"
+harness = false
+
+[[test]]
+name = "endpoint_state_machine"
+path = "tests/endpoint_state_machine.rs"
+required-features = ["test-instrumentation"]
+
+[profile.release]
+debug = 1
+lto = "thin"
+codegen-units = 1
